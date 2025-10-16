@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 15s      # Scrape metrics every 15 seconds
+  evaluation_interval: 15s   # Evaluate rules every 15 seconds
+  external_labels:
+    cluster: 'docker-desktop'
+    environment: 'development'
+
+# Scrape configuration
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'java-webapp'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['java-app:8080']
+        labels:
+          application: 'java-sample-webapp'
+          environment: 'dev'
+
+    
+    # Optional: Add basic authentication if needed
+    # basic_auth:
+    #   username: 'admin'
+    #   password: 'password'

@@ -1,0 +1,21 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: java-sample-webapp
+  namespace: java-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-sample-webapp
+  template:
+    metadata:
+      labels:
+        app: java-sample-webapp
+    spec:
+      containers:
+      - name: webapp
+        image: k8s_java_project:1.0
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
